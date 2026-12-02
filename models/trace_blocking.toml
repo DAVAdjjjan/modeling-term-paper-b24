@@ -1,0 +1,20 @@
+# Детермінований приклад для протоколу подій: блокування пристрою D1,
+# поки пристрій D2 зайнятий. Затримки сталі, перше надходження в момент 0.
+name = "Протокол блокування"
+
+[[source]]
+name = "S"
+interval = { law = "const", value = 1 }
+first_arrival = 0
+route = [{ to = "D1" }]
+
+[[system]]
+name = "D1"
+service = { law = "const", value = 1 }
+route = [{ to = "D2", blocked_if = "free(D2) == 0" }]
+
+[[system]]
+name = "D2"
+capacity = 0
+service = { law = "const", value = 3 }
+route = [{ to = "out" }]

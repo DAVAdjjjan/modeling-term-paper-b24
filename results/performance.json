@@ -1,0 +1,147 @@
+{
+  "load": 0.8,
+  "arrivals": 20000,
+  "repeats": 3,
+  "rows": [
+    {
+      "robots": 5,
+      "calendar": "heap",
+      "until": 5000.0,
+      "events": 94745,
+      "mean_pending": 12.67,
+      "seconds": 1.1098770420067012,
+      "microseconds_per_event": 11.714360040178386,
+      "identical": true
+    },
+    {
+      "robots": 5,
+      "calendar": "scan",
+      "until": 5000.0,
+      "events": 94745,
+      "mean_pending": 12.67,
+      "seconds": 1.3426788329379633,
+      "microseconds_per_event": 14.171500690674582,
+      "identical": true
+    },
+    {
+      "robots": 10,
+      "calendar": "heap",
+      "until": 2500.0,
+      "events": 131077,
+      "mean_pending": 28.71,
+      "seconds": 1.528320041950792,
+      "microseconds_per_event": 11.659711787352412,
+      "identical": true
+    },
+    {
+      "robots": 10,
+      "calendar": "scan",
+      "until": 2500.0,
+      "events": 131077,
+      "mean_pending": 28.71,
+      "seconds": 2.290455290931277,
+      "microseconds_per_event": 17.474120485907346,
+      "identical": true
+    },
+    {
+      "robots": 20,
+      "calendar": "heap",
+      "until": 1250.0,
+      "events": 205946,
+      "mean_pending": 84.91,
+      "seconds": 2.422285124892369,
+      "microseconds_per_event": 11.761748831695536,
+      "identical": true
+    },
+    {
+      "robots": 20,
+      "calendar": "scan",
+      "until": 1250.0,
+      "events": 205946,
+      "mean_pending": 84.91,
+      "seconds": 5.992085874895565,
+      "microseconds_per_event": 29.095422464605114,
+      "identical": true
+    },
+    {
+      "robots": 40,
+      "calendar": "heap",
+      "until": 625.0,
+      "events": 361909,
+      "mean_pending": 292.37,
+      "seconds": 4.3226625410607085,
+      "microseconds_per_event": 11.944059255394889,
+      "identical": true
+    },
+    {
+      "robots": 40,
+      "calendar": "scan",
+      "until": 625.0,
+      "events": 361909,
+      "mean_pending": 292.37,
+      "seconds": 26.569216166972183,
+      "microseconds_per_event": 73.41407969122675,
+      "identical": true
+    },
+    {
+      "robots": 80,
+      "calendar": "heap",
+      "until": 312.5,
+      "events": 653021,
+      "mean_pending": 1050.02,
+      "seconds": 7.926372666028328,
+      "microseconds_per_event": 12.138005770148784,
+      "identical": true
+    },
+    {
+      "robots": 80,
+      "calendar": "scan",
+      "until": 312.5,
+      "events": 653021,
+      "mean_pending": 1050.02,
+      "seconds": 159.78623712493572,
+      "microseconds_per_event": 244.68774683346433,
+      "identical": true
+    },
+    {
+      "robots": 160,
+      "calendar": "heap",
+      "until": 156.25,
+      "events": 1128784,
+      "mean_pending": 3626.82,
+      "seconds": 14.180031792027876,
+      "microseconds_per_event": 12.56221898257583,
+      "identical": true
+    },
+    {
+      "robots": 160,
+      "calendar": "scan",
+      "until": 156.25,
+      "events": 1128784,
+      "mean_pending": 3626.82,
+      "seconds": 985.9622799589997,
+      "microseconds_per_event": 873.4729407566016,
+      "identical": true
+    },
+    {
+      "robots": 320,
+      "calendar": "heap",
+      "until": 78.125,
+      "events": 1240084,
+      "mean_pending": 7959.59,
+      "seconds": 15.937271832954139,
+      "microseconds_per_event": 12.851767971326248,
+      "identical": true
+    },
+    {
+      "robots": 320,
+      "calendar": "scan",
+      "until": 78.125,
+      "events": 1240084,
+      "mean_pending": 7959.59,
+      "seconds": 2864.7402126669185,
+      "microseconds_per_event": 2310.1178731980403,
+      "identical": true
+    }
+  ]
+}

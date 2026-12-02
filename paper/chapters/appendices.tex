@@ -1,0 +1,106 @@
+% Лістинги беруться безпосередньо з файлів програми.
+
+\appendix{Лістинг алгоритму імітації}
+
+Наведено основні модулі рушія Петрі-об'єктної моделі (\verb|petri|) і конструювання мережі
+масового обслуговування з Петрі-об'єктів (\verb|qnet|). Решту модулів (опис мережі та його завантаження з файлу, результати, незалежні прогони, протокол подій,
+командний рядок) розміщено в репозиторії.
+
+\needspace{6\baselineskip}\noindent\textbf{Файл petri/net.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/petri/net.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл petri/objects.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/petri/objects.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл petri/model.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/petri/model.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл petri/calendar.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/petri/calendar.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл petri/accumulators.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/petri/accumulators.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл petri/distributions.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/petri/distributions.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл qnet/conditions.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/qnet/conditions.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл qnet/elements.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/qnet/elements.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл qnet/construction.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/qnet/construction.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл qnet/simulation.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/qnet/simulation.py}
+
+\appendix{Опис мережі ділянки з роботами вздовж конвеєра}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл models/conveyor.toml}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../models/conveyor.toml}
+
+\appendix{Результати верифікації}
+
+\textbf{Протокол подій моделі ділянки.} Його записано програмою для базового варіанта
+на інтервалі від \ProtocolStart{} до \ProtocolEnd{}~хв модельного часу
+(таблиця~\ref{tab:conveyor-protocol}). Кожен рядок~-- момент часу; у стовпчику «Подія»
+перелічено виходи з переходів із затримкою та запуски переходів з нульовою затримкою. Запис
+«S $\rightarrow$ C2» означає, що розгалуження Р(S) передало деталь на відрізок C2, бо перший
+робот і його місце очікування зайняті, «C2 $\rightarrow$ D2»~-- що деталь знайшла місце біля
+другого робота, а «C5 $\rightarrow$ C1»~-- що деталь проїхала повз усіх роботів і
+повертається на початок стрічки. Для кожного робота D1--D5 через скісну риску вказано стан
+пристрою K і довжину черги L після всіх подій цього моменту, N(t)~-- кількість деталей на ділянці.
+
+\input{generated/conveyor_protocol}
+
+\textbf{Порівняння з аналітичними моделями} наведено в
+таблиці~\ref{tab:verification-analytic}.
+
+\input{generated/verification_analytic}
+
+\textbf{Варіювання вхідних змінних моделі ділянки.} У таблиці~\ref{tab:verification-conveyor} для кожного варіанта наведено значення всіх вхідних змінних
+(змінені порівняно з базовим виділено); правило~-- повторний обхід або очікування біля останнього чи
+першого робота. Не варіювалися $\tau_{\text{п}}$~=~3~хв, одна деталь у роботі та необмежена місткість
+стрічки. Усі варіанти імітовано з тими самими зернами, тому за однакової інтенсивності надходження продуктивність
+у них майже збігається. P~--
+продуктивність і W~-- середній час
+перебування деталі на ділянці (обидва з півшириною 95-відсоткового довірчого інтервалу), R~--
+середня кількість повернень деталі на початок стрічки, $\rho_1$…$\rho_n$~-- завантаження першого та
+останнього робота.
+
+\input{generated/verification_conveyor}
+
+\appendix{Лістинг програм експериментального дослідження}
+
+Наведено модель ділянки з параметрами, статистичну обробку та програми визначення умов експерименту,
+дисперсійного й регресійного аналізу, перебору варіантів і пробних запусків. Програми верифікації та
+оцінки швидкодії розміщено в репозиторії.
+
+\needspace{6\baselineskip}\noindent\textbf{Файл study/conveyor.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/study/conveyor.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл study/metrics.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/study/metrics.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл study/variance\_tests.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/study/variance_tests.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл study/factorial.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/study/factorial.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл study/run\_conditions.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/study/run_conditions.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл study/anova.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/study/anova.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл study/regression.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/study/regression.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл study/optimization.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/study/optimization.py}
+
+\needspace{6\baselineskip}\noindent\textbf{Файл study/proposals.py}
+\codeinput[fontsize=\setstretch{1}\fontsize{8}{8.3}\selectfont]{../src/study/proposals.py}

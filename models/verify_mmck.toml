@@ -1,0 +1,14 @@
+# Верифікація: СМО M/M/2/5 (2 пристрої, 3 місця в черзі), λ = 1,6, μ = 1.
+name = "СМО M/M/2/5"
+
+[[source]]
+name = "S"
+interval = { law = "exp", mean = 0.625 }
+route = [{ to = "D" }]
+
+[[system]]
+name = "D"
+channels = 2
+capacity = 3
+service = { law = "exp", mean = 1 }
+route = [{ to = "out" }]

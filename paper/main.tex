@@ -1,0 +1,167 @@
+% Курсова робота з освітнього компоненту «Моделювання систем. Курсова робота».
+% Структура й оформлення — за навчальним посібником до курсової роботи
+% (Стеценко І. В., Дифучина О. Ю., Дифучин А. Ю., 2024), розділи 3.3 і 4.
+\documentclass[coursework]{kpi-thesis}
+\usepackage{kpi-thesis-titles}
+\usepackage{amsmath}
+% Формули -- шрифтом, сумісним з Times New Roman.
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+
+% Розбіжності з методичкою диплома — за методичкою курсової (посібник, підрозділ 4.5):
+\kpisetup{
+  bibliography   = biblatex,
+  bib-resource   = sources.bib,
+  left-margin    = 20mm,    % поля 2 см з усіх боків
+  hyphenation    = false,   % «Переноси слів не потрібно використовувати»
+  enumerate      = arabic,  % нумерований перелік «цифра з дужкою»
+  table-caption  = left,    % «Таблицю підписуємо по ширині рядка»
+  appendix-title = inline,  % «Додаток А. Лістинг коду алгоритму…» одним рядком
+  algorithms,               % псевдокод алгоритму імітації (підрозділ 3.3 посібника)
+}
+% Фрагменти коду в тексті — Courier New 12 пт (посібник, підрозділ 4.5), лістинги в
+% додатках — 8 пт, як у класі.
+\newcommand\textcodesize{\setstretch{1}\fontsize{12}{13.5}\selectfont}
+% Висячі рядки: жодного одинокого рядка абзацу на початку чи в кінці сторінки.
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+% Зміст: без \raggedright, щоб номери сторінок не виходили за праве поле.
+\titlecontents{section}[0em]{}{\thecontentslabel\hspace{0.5em}}{}{\titlerule*[1pc]{.}\contentspage}
+\titlecontents{subsection}[1em]{}{\thecontentslabel\hspace{0.5em}}{}{\titlerule*[1pc]{.}\contentspage}
+% Рядки таблиць — з одинарним інтервалом, текст — з полуторним.
+\AddToHook{env/kpitable/begin}{\setstretch{1.0}\renewcommand\arraystretch{1.2}}
+\AtBeginDocument{%
+  \renewcommand\algorithmicrequire{\textbf{Вхід:}}%
+  \renewcommand\algorithmicensure{\textbf{Вихід:}}%
+}
+\newcommand\fragment[1]{%
+  \par\medskip\noindent
+  \begin{minipage}{\linewidth}\codeinput[fontsize=\textcodesize]{#1}\end{minipage}%
+  \par\medskip}
+
+\kpiset{
+  title      = {Універсальний алгоритм імітації мереж масового обслуговування
+                з пріоритетом вибору маршруту та блокуванням маршруту за заданою умовою},
+  discipline = {Моделювання систем. Курсова робота},
+  group      = {ІП-33},
+  course     = {IV},
+  gender     = {m},
+  student    = {Бресків Давид Андрійович},
+  gradebook  = {3303},
+  advisor    = {Коринецький Д. С.},
+  year       = {2026},
+}
+
+% check: chapter-pages=1-15, intro-pages=1-2
+
+\input{generated/values}
+\kpiloadstats{doc}{build/main.kpistats}
+
+% Титульний аркуш за зразком додатку А посібника.
+\newcommand\courseworkTitle{%
+  \begingroup
+  \newgeometry{left=20mm,right=20mm,top=20mm,bottom=20mm}%
+  \thispagestyle{empty}%
+  \setstretch{1.0}%
+  \begin{center}
+  МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ
+
+  НАЦІОНАЛЬНИЙ ТЕХНІЧНИЙ УНІВЕРСИТЕТ УКРАЇНИ
+
+  «КИЇВСЬКИЙ ПОЛІТЕХНІЧНИЙ ІНСТИТУТ імені ІГОРЯ СІКОРСЬКОГО»
+
+  КАФЕДРА ІНФОРМАТИКИ ТА ПРОГРАМНОЇ ІНЖЕНЕРІЇ
+
+  \vspace{3.5cm}
+  Курсова робота з освітнього компоненту
+
+  «Моделювання систем. Курсова робота»
+
+  \vspace{0.8cm}
+  Тема: \textbf{Універсальний алгоритм імітації мереж масового обслуговування з
+  пріоритетом вибору маршруту та блокуванням маршруту за заданою умовою}
+  \end{center}
+
+  \vspace{2.5cm}
+  \noindent
+  \begin{minipage}[t]{0.47\textwidth}
+  \raggedright
+  Керівник:
+
+  Коринецький Д. С.
+
+  \vspace{0.7cm}
+  «Допущено до захисту»
+
+  \vspace{0.4cm}
+  \sigline{5cm}
+
+  «\sigline{0.8cm}» \sigline{2.6cm} 20\sigline{0.6cm} р.
+
+  \vspace{0.7cm}
+  Захищено з оцінкою
+
+  \vspace{0.4cm}
+  \sigline{5cm}
+
+  \vspace{0.7cm}
+  Члени комісії:
+
+  \vspace{0.4cm}
+  \sigline{5cm}
+
+  \vspace{0.3cm}
+  \sigline{5cm}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.47\textwidth}
+  \raggedright
+  Виконавець:
+
+  Бресків Давид Андрійович
+
+  студент групи ІП-33
+
+  залікова книжка № 3303
+
+  \vspace{0.4cm}
+  \sigline{5cm}
+
+  «\sigline{0.8cm}» \sigline{2.6cm} 20\sigline{0.6cm} р.
+
+  \vspace{4.2cm}
+  Інна СТЕЦЕНКО
+
+  \vspace{0.3cm}
+  Д. КОРИНЕЦЬКИЙ
+  \end{minipage}
+
+  \vfill
+  \begin{center}
+  Київ -- 2026
+  \end{center}
+  \restoregeometry
+  \endgroup
+  \clearpage
+}
+
+% Колонка таблиці з вирівнюванням по центру та заданою шириною.
+\newcolumntype{C}[1]{>{\centering\arraybackslash\hyphenpenalty=10000}p{#1}}
+
+\begin{document}
+\courseworkTitle
+\mainmatter
+\input{chapters/00-task}
+\input{chapters/00-annotation}
+\tableofcontents
+\input{chapters/00-intro}
+\input{chapters/01-concept}
+\input{chapters/02-formal}
+\input{chapters/03-algorithm}
+\input{chapters/04-experiments}
+\input{chapters/05-interpretation}
+\input{chapters/99-conclusions}
+\printbibliography
+
+\appendices
+\input{chapters/appendices}
+\end{document}

@@ -1,0 +1,9 @@
+\begin{kpitable}{|c|L{4.6cm}|C{0.8cm}|C{0.8cm}|C{0.8cm}|C{1.1cm}|C{1.1cm}|C{1.1cm}|C{1.1cm}|C{1.1cm}|}{Протокол подій прикладу з блокуванням маршруту (час -- в одиницях часу)\label{tab:trace}}{\textbf{t} & \textbf{Подія} & \textbf{E\textsubscript{S}} & \textbf{E\textsubscript{D1}} & \textbf{E\textsubscript{D2}} & \textbf{Вх. D1} & \textbf{Пр. D1} & \textbf{Обр. D1} & \textbf{Пр. D2} & \textbf{Вих.}}
+0 & S.Надходження (вихід); S~$\rightarrow$~D1 & 1 & 1 & $\infty$ & 0 & 0 & 0 & 1 & 0 \\ \hline
+1 & S.Надходження (вихід); D1.Обробка (вихід); S~$\rightarrow$~D1; D1~$\rightarrow$~D2; D2: прийом & 2 & 2 & 4 & 0 & 0 & 0 & 0 & 0 \\ \hline
+2 & S.Надходження (вихід); D1.Обробка (вихід); S~$\rightarrow$~D1 & 3 & $\infty$ & 4 & 1 & 0 & 1 & 0 & 0 \\ \hline
+3 & S.Надходження (вихід); S~$\rightarrow$~D1 & 4 & $\infty$ & 4 & 2 & 0 & 1 & 0 & 0 \\ \hline
+4 & D2.Обробка (вихід); S.Надходження (вихід); D2~$\rightarrow$~Вихід; S~$\rightarrow$~D1; D1~$\rightarrow$~D2; D2: прийом & 5 & 5 & 7 & 2 & 0 & 0 & 0 & 1 \\ \hline
+5 & S.Надходження (вихід); D1.Обробка (вихід); S~$\rightarrow$~D1 & 6 & $\infty$ & 7 & 3 & 0 & 1 & 0 & 1 \\ \hline
+6 & S.Надходження (вихід); S~$\rightarrow$~D1 & 7 & $\infty$ & 7 & 4 & 0 & 1 & 0 & 1 \\ \hline
+\end{kpitable}

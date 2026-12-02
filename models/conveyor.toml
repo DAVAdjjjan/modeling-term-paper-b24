@@ -1,0 +1,126 @@
+# Обробка деталей п'ятьма роботами вздовж стрічки конвеєра
+# (приклад з навчального посібника, рисунок 3.1). Час — у хвилинах.
+#
+# Перед кожним роботом Di розгалуження з пріоритетами (більше значення — вищий
+# пріоритет): маршрут далі стрічкою має пріоритет 2, але заблокований умовою
+# Qi < max, поки перед роботом є вільне місце очікування; тоді деталь іде
+# маршрутом з пріоритетом 1 до робота.
+
+name = "Обробка деталей роботами вздовж конвеєра"
+time_unit = "хв"
+
+[[source]]
+name = "S"
+interval = { law = "exp", mean = 0.25 }
+
+[[source.route]]
+to = "C2"
+priority = 2
+blocked_if = "queue(D1) < capacity(D1)"
+
+[[source.route]]
+to = "D1"
+priority = 1
+
+# Роботи: один пристрій і одне місце очікування.
+[[system]]
+name = "D1"
+capacity = 1
+service = { law = "exp", mean = 1 }
+route = [{ to = "out" }]
+
+[[system]]
+name = "D2"
+capacity = 1
+service = { law = "exp", mean = 1 }
+route = [{ to = "out" }]
+
+[[system]]
+name = "D3"
+capacity = 1
+service = { law = "exp", mean = 1 }
+route = [{ to = "out" }]
+
+[[system]]
+name = "D4"
+capacity = 1
+service = { law = "exp", mean = 1 }
+route = [{ to = "out" }]
+
+[[system]]
+name = "D5"
+capacity = 1
+service = { law = "exp", mean = 1 }
+route = [{ to = "out" }]
+
+# Відрізки стрічки: необмежена кількість пристроїв, сталий час переїзду.
+# Cj веде до робота Dj; C1 повертає деталь від п'ятого робота на початок стрічки.
+[[system]]
+name = "C1"
+channels = "inf"
+service = { law = "const", value = 3 }
+
+[[system.route]]
+to = "C2"
+priority = 2
+blocked_if = "queue(D1) < capacity(D1)"
+
+[[system.route]]
+to = "D1"
+priority = 1
+
+[[system]]
+name = "C2"
+channels = "inf"
+service = { law = "const", value = 0.5 }
+
+[[system.route]]
+to = "C3"
+priority = 2
+blocked_if = "queue(D2) < capacity(D2)"
+
+[[system.route]]
+to = "D2"
+priority = 1
+
+[[system]]
+name = "C3"
+channels = "inf"
+service = { law = "const", value = 0.5 }
+
+[[system.route]]
+to = "C4"
+priority = 2
+blocked_if = "queue(D3) < capacity(D3)"
+
+[[system.route]]
+to = "D3"
+priority = 1
+
+[[system]]
+name = "C4"
+channels = "inf"
+service = { law = "const", value = 0.5 }
+
+[[system.route]]
+to = "C5"
+priority = 2
+blocked_if = "queue(D4) < capacity(D4)"
+
+[[system.route]]
+to = "D4"
+priority = 1
+
+[[system]]
+name = "C5"
+channels = "inf"
+service = { law = "const", value = 0.5 }
+
+[[system.route]]
+to = "C1"
+priority = 2
+blocked_if = "queue(D5) < capacity(D5)"
+
+[[system.route]]
+to = "D5"
+priority = 1

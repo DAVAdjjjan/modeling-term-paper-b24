@@ -1,0 +1,14 @@
+# Детермінований приклад для протоколу подій: блокування надходження умовою,
+# що залежить від моменту часу. Маршрут від S закритий на інтервалі [2; 4,5).
+name = "Протокол блокування за часом"
+
+[[source]]
+name = "S"
+interval = { law = "const", value = 1 }
+first_arrival = 0
+route = [{ to = "D", blocked_if = "t >= 2 and t < 4.5" }]
+
+[[system]]
+name = "D"
+service = { law = "const", value = 0.5 }
+route = [{ to = "out" }]

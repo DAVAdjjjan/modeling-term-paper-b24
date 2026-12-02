@@ -1,0 +1,17 @@
+# Верифікація розгалуження за ймовірностями з поверненням (мережа Джексона).
+name = "Мережа з поверненням запитів"
+
+[[source]]
+name = "S"
+interval = { law = "exp", mean = 1 }
+route = [{ to = "D1" }]
+
+[[system]]
+name = "D1"
+service = { law = "exp", mean = 0.3333333333333333 }
+route = [{ to = "D1", probability = 0.3 }, { to = "D2", probability = 0.7 }]
+
+[[system]]
+name = "D2"
+service = { law = "exp", mean = 0.5 }
+route = [{ to = "out", probability = 0.8 }, { to = "D1", probability = 0.2 }]

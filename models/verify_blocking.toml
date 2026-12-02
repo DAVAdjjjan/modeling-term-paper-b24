@@ -1,0 +1,20 @@
+# Верифікація блокування маршруту: дві СМО послідовно. Якщо черга D2 заповнена,
+# оброблений у D1 запит лишається в пристрої D1. λ = 0,8, μ1 = 1,25, μ2 = 1.
+name = "Дві СМО з блокуванням після обробки"
+
+[[source]]
+name = "S"
+interval = { law = "exp", mean = 1.25 }
+route = [{ to = "D1" }]
+
+[[system]]
+name = "D1"
+capacity = 2
+service = { law = "exp", mean = 0.8 }
+route = [{ to = "D2", blocked_if = "queue(D2) == capacity(D2)" }]
+
+[[system]]
+name = "D2"
+capacity = 1
+service = { law = "exp", mean = 1 }
+route = [{ to = "out" }]
